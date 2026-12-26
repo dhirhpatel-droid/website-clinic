@@ -8,8 +8,8 @@ const show=()=>{
 };
 demo.addEventListener('input',show);demo.addEventListener('focus',()=>demo.select());show();
 
-// Sends to dhirhpatel@gmail.com through formsubmit.co. The very first message from a new
-// web address makes FormSubmit email an "Activate" link. Click it once and the form is live.
+// Sends messages to my email through formsubmit.co. The code in the address stands in for my email.
+// If the site moves to a new web address, FormSubmit emails a new "Activate" link. Click it once.
 const f=$('f'),m=$('msg'),b=$('send');
 f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -18,7 +18,7 @@ f.addEventListener('submit',async e=>{
   b.disabled=true;b.textContent='Sending';m.textContent='';
   let ok=false;
   try{
-    const r=await fetch('https://formsubmit.co/ajax/dhirhpatel@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...o,_subject:'Website request from '+o.business,_template:'table'})});
+    const r=await fetch('https://formsubmit.co/ajax/3cee8613002a8d181e4cae126d9fe9e5',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...o,_subject:'Website request from '+o.business,_template:'table'})});
     const j=await r.json();ok=r.ok&&String(j.success)==='true';
   }catch{}
   b.disabled=false;b.textContent='Send message';
